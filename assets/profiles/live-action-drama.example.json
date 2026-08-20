@@ -1,0 +1,18 @@
+{
+  "profile_id": "live-action-ai-drama",
+  "preferred_mode": "image_to_video",
+  "prompt_preset": "live_action_ai_drama",
+  "required_per_run": [
+    "actor reference or first frame",
+    "scene and action prompt",
+    "episode, scene, and shot identifier"
+  ],
+  "continuity_keys": [
+    "actor identity and apparent age",
+    "hair, makeup, and wardrobe",
+    "eyeline, screen direction, and blocking",
+    "lighting direction and color temperature",
+    "scene layout and hero props"
+  ],
+  "filename_pattern": "{episode}_{scene}_{shot}_{take}_{seed}.mp4"
+}

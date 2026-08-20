@@ -1,0 +1,25 @@
+# Local configuration and secrets
+.env
+references/workflow-config.local.json
+
+# Inputs, outputs, and large model files
+inputs/
+outputs/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+__pycache__/

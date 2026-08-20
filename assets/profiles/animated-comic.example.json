@@ -1,0 +1,18 @@
+{
+  "profile_id": "animated-comic",
+  "preferred_mode": "image_to_video",
+  "prompt_preset": "animated_comic",
+  "required_per_run": [
+    "character reference or first frame",
+    "shot prompt",
+    "episode and shot identifier"
+  ],
+  "continuity_keys": [
+    "face and hairstyle",
+    "costume and palette",
+    "line and rendering style",
+    "props and scene geography",
+    "action continuity"
+  ],
+  "filename_pattern": "{episode}_{shot}_{take}_{seed}.mp4"
+}

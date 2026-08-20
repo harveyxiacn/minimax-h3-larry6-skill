@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "preset_id": "minimax-h3-larry-6step",
+  "trigger_keyword": "H3-Larry6step",
+  "backend": {
+    "type": "local-comfyui",
+    "server_url": "http://127.0.0.1:8188",
+    "comfyui_root_env": "COMFYUI_ROOT",
+    "launcher_env": "COMFYUI_LAUNCHER",
+    "custom_node_relative_path": "custom_nodes/ComfyUI-MiniMax-H3-Turbo"
+  },
+  "workflow_templates": {
+    "image_to_video": "assets/workflows/MiniMax-H3_I2V_Larry6step.json",
+    "text_to_video": "assets/workflows/MiniMax-H3_T2V_Larry6step.json"
+  },
+  "models": {
+    "unet": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_fp16.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "turbo_lora": "minimax_h3_turbo_v4_step600_ema.safetensors"
+  },
+  "sampling": {
+    "sampler": "MiniMaxH3TurboSampler",
+    "scheduler": "simple",
+    "preview_steps": 4,
+    "final_steps": 6,
+    "denoise": 1.0,
+    "lora_strength": 1.0,
+    "low_vram": false,
+    "seed_policy": "random-by-default; record every seed; reuse seed for comparisons"
+  },
+  "resolution_tiers": {
+    "preview": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.4,
+      "multiple": 32,
+      "duration_seconds": 5
+    },
+    "final": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.7,
+      "multiple": 32,
+      "duration_seconds": 5
+    }
+  },
+  "output": {
+    "root_env": "MINIMAX_H3_OUTPUT_ROOT",
+    "fallback_root": "./outputs",
+    "run_directory_pattern": "{yyyyMMdd_HHmmss}_{mode}_{slug}",
+    "filename_pattern": "{slug}_{mode}_{timestamp}_{seed}.mp4",
+    "never_overwrite": true
+  },
+  "prompt_presets": {
+    "image_to_video_identity_safe": "Animate the supplied image according to the creative brief. Preserve subject identity, age, clothing, body proportions, key object geometry, and composition unless a change is explicitly requested. Use coherent natural motion and controlled cinematic camera movement. No face drift, no extra people, no extra limbs, no warped hands, no melting, no unintended text, no watermark.",
+    "animated_comic": "Cinematic animated-comic shot with consistent character design, face, costume, palette, line quality, and scene geography. Purposeful pose and camera motion, readable silhouette, stable background and props. No line shimmer, costume drift, face drift, extra limbs, broken anatomy, corrupted speech text, or watermark.",
+    "live_action_ai_drama": "Cinematic live-action drama shot. Preserve actor identity, facial structure, hairstyle, wardrobe, eyeline, lighting direction, and spatial continuity. Natural micro-expressions and physically plausible motion with motivated camera movement. No face drift, temporal flicker, extra limbs, rubbery motion, unintended text, or watermark.",
+    "general_text_to_video": "Create a coherent cinematic shot matching the creative brief. Maintain subject, environment, lighting, lens, motion, and continuity throughout the shot. Avoid object morphing, identity drift, broken anatomy, flicker, unintended text, logos, and watermarks."
+  },
+  "fallback": {
+    "engine": "original-minimax-h3",
+    "steps": 20,
+    "use_only_for_failed_key_shots": true,
+    "record_reason": true
+  }
+}

@@ -1,0 +1,15 @@
+MiniMax-H3 Larry 6-Step Skill
+Copyright 2026 Contributors
+
+This product includes modified ComfyUI workflow templates derived from:
+
+  ComfyUI-MiniMax-H3-Turbo
+  https://github.com/larryvrh/ComfyUI-MiniMax-H3-Turbo
+  Source revision: 4274783a23afcfdbea3b4876cb79effd6c510785
+  Licensed under the Apache License, Version 2.0.
+
+Changes include portable model filenames, a six-step preset, generic prompts,
+image-to-video wiring, privacy-safe placeholders, and reusable task profiles.
+
+MiniMax-H3 model weights and Turbo LoRA weights are not included. Their names
+and links are provided only for interoperability and installation guidance.
